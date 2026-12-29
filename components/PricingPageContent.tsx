@@ -635,37 +635,78 @@ function PricingTabs({
               </div>
             </div>
 
-            {/* ── Exclusive Family Savings Banner ── */}
-            <div className="mb-4 rounded-xl border border-[#D4A017]/50 bg-gradient-to-r from-[#1D4E34] via-[#255F40] to-[#1D4E34] px-4 py-3.5 sm:px-5 sm:py-4 text-center shadow-[0_6px_18px_rgba(29,78,52,0.16)]">
-              <p className="text-[15px] sm:text-[17px] font-extrabold text-[#F2D58C] tracking-wide">
-                {isAr ? "توفير حصري للعائلات" : "Exclusive Family Savings"}
-              </p>
-              <p className="mt-1 text-[12.5px] sm:text-[13.5px] font-medium text-[#EEF2EF]">
-                {isAr
-                  ? "استمتع بأسعار عائلية مخفضة بالفعل، بالإضافة إلى خصم إضافي 20% لأول 3 أشهر."
-                  : "Enjoy already-reduced family rates, plus an additional 20% OFF for the first 3 months."}
-              </p>
+            {/* ── Exclusive Family Savings Banner (Seamless Gold-to-Olive decorative blend) ── */}
+            <div className="group relative mb-4 overflow-hidden rounded-2xl border border-[#D4AF37]/60 bg-[linear-gradient(125deg,#D8AE48_0%,#B98F2E_24%,#4B6B46_54%,#1D4E34_78%,#163D29_100%)] px-4 py-4 sm:px-7 sm:py-5 shadow-[0_10px_28px_rgba(29,78,52,0.18)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_36px_rgba(29,78,52,0.26)]">
+              {/* Subtle decorative radial glow & shimmer */}
+              <div
+                aria-hidden
+                className="pointer-events-none absolute -inset-px rounded-2xl opacity-40 transition-opacity duration-500 group-hover:opacity-70"
+                style={{
+                  background:
+                    "radial-gradient(circle at 12% 20%, rgba(255,244,200,0.55) 0%, transparent 45%), radial-gradient(circle at 88% 85%, rgba(212,175,55,0.28) 0%, transparent 40%)",
+                }}
+              />
+              {/* Fine ornate corner diamonds */}
+              <span aria-hidden className="pointer-events-none absolute top-2 start-2.5 h-2.5 w-2.5 rotate-45 border-t border-s border-[#FFF3C4]/65" />
+              <span aria-hidden className="pointer-events-none absolute top-2 end-2.5 h-2.5 w-2.5 rotate-45 border-t border-e border-[#D4AF37]/60" />
+              <span aria-hidden className="pointer-events-none absolute bottom-2 start-2.5 h-2.5 w-2.5 rotate-45 border-b border-s border-[#FFF3C4]/65" />
+              <span aria-hidden className="pointer-events-none absolute bottom-2 end-2.5 h-2.5 w-2.5 rotate-45 border-b border-e border-[#D4AF37]/60" />
+              {/* Subtle diagonal shine sweep on hover */}
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/15 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
+              />
+
+              <div className="relative flex flex-col md:flex-row items-center justify-center md:justify-between gap-2.5 md:gap-6 text-center md:text-start">
+                <div className="flex items-center justify-center gap-3 shrink-0">
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#FFF3C4]/60 bg-[#FFF8DC]/20 text-[#FFF6D6] shadow-[0_0_16px_rgba(255,243,196,0.28)] backdrop-blur-sm transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110">
+                    <IconTag size={18} />
+                  </span>
+                  <div className="flex flex-col items-start">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#FFF3C4]/90">
+                      {isAr ? "✦ عرض حصري ✦" : "✦ Special Offer ✦"}
+                    </span>
+                    <p className="text-[16px] sm:text-[18.5px] font-black tracking-wide text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.22)] leading-tight">
+                      {isAr ? "توفير حصري للعائلات" : "Exclusive Family Savings"}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Soft vertical decorative divider on desktop */}
+                <span aria-hidden className="hidden md:block h-9 w-px bg-gradient-to-b from-transparent via-[#F2D58C]/60 to-transparent" />
+
+                <p className="max-w-xl text-[12.5px] sm:text-[13.5px] font-medium leading-relaxed text-[#F5F9F6] drop-shadow-[0_1px_2px_rgba(0,0,0,0.18)]">
+                  {isAr
+                    ? "استمتع بأسعار عائلية مخفضة بالفعل، بالإضافة إلى خصم إضافي 20% لأول 3 أشهر."
+                    : "Enjoy already-reduced family rates, plus an additional 20% OFF for the first 3 months."}
+                </p>
+              </div>
             </div>
 
-            {/* ── Hours per student info pill ── */}
+            {/* ── Hours per student info pill (mobile-friendly) ── */}
             <div className="mb-5 flex justify-center">
-              <div className="inline-flex flex-wrap items-center justify-center gap-1.5 rounded-full border border-[#CBE0C4] bg-[#EFF6EC] px-4 py-2 text-[12.5px] sm:text-[13px] text-[#2F433B] shadow-sm">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className="text-[#1D4E34] shrink-0" aria-hidden>
-                  <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
-                </svg>
-                {isAr ? (
-                  <>
-                    <span>الساعات</span>
-                    <span className="rounded bg-[#1D4E34] px-2 py-0.5 text-[11.5px] font-bold text-white">لكل طالب</span>
-                    <span className="text-[#4F6158]">(مثلاً في باقة 8 ساعات، يحصل كل طالب على 8 ساعات شهرياً).</span>
-                  </>
-                ) : (
-                  <>
-                    <span>Hours are</span>
-                    <span className="rounded bg-[#1D4E34] px-2 py-0.5 text-[11.5px] font-bold text-white">per student</span>
-                    <span className="text-[#4F6158]">(e.g., in the 8 Hours plan, each student receives 8 hours per month).</span>
-                  </>
-                )}
+              <div className="w-full sm:w-auto flex flex-col sm:flex-row sm:inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-2xl sm:rounded-full border border-[#CBE0C4] bg-[#EFF6EC] px-3.5 py-2.5 sm:px-4 sm:py-2 text-center text-[12px] sm:text-[13px] leading-relaxed text-[#2F433B] shadow-sm">
+                <div className="inline-flex items-center gap-1.5 shrink-0">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className="text-[#1D4E34] shrink-0" aria-hidden>
+                    <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+                  </svg>
+                  {isAr ? (
+                    <>
+                      <span>الساعات</span>
+                      <span className="rounded bg-[#1D4E34] px-2 py-0.5 text-[11px] sm:text-[11.5px] font-bold text-white whitespace-nowrap">لكل طالب</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>Hours are</span>
+                      <span className="rounded bg-[#1D4E34] px-2 py-0.5 text-[11px] sm:text-[11.5px] font-bold text-white whitespace-nowrap">per student</span>
+                    </>
+                  )}
+                </div>
+                <span className="text-[#4F6158] text-[11.5px] sm:text-[12.5px]">
+                  {isAr
+                    ? "(مثلاً في باقة 8 ساعات، يحصل كل طالب على 8 ساعات شهرياً)."
+                    : "(e.g., in the 8 Hours plan, each student receives 8 hours per month)."}
+                </span>
               </div>
             </div>
 
