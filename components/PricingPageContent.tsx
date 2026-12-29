@@ -415,9 +415,9 @@ function PricingTabs({
       dir={isAr ? "rtl" : "ltr"}
     >
       {/* ── Tabs header ── */}
-      <div className="rounded-t-2xl border border-b-0 border-[#DCCFB6] bg-[#EEF2EF] px-4 sm:px-5">
-        <div className="flex items-center justify-between gap-3 border-b border-[#DCCFB6]/90">
-          <div className="sm:hidden flex-1 py-2.5">
+      <div className="rounded-t-2xl border border-b-0 border-[#DCCFB6] bg-[#EEF2EF] px-4 sm:px-5 py-3.5">
+        <div className="flex items-center justify-between gap-3">
+          <div className="sm:hidden flex-1">
             <label htmlFor="pricing-tab-filter" className="sr-only">
               {isAr ? "تصفية نوع الخطة" : "Filter plan type"}
             </label>
@@ -425,7 +425,7 @@ function PricingTabs({
               id="pricing-tab-filter"
               value={activeTab}
               onChange={(e) => setActiveTab(e.target.value as "private" | "group" | "family")}
-              className="w-full rounded-xl border border-[#DCCFB6] bg-white px-3 py-2 text-[13px] font-semibold text-[#254A3A] outline-none focus:border-[#254A3A] focus:ring-2 focus:ring-[#254A3A]/20"
+              className="w-full rounded-xl border-2 border-[#254A3A]/30 bg-white px-4 py-3 text-[15px] font-bold text-[#254A3A] shadow-sm outline-none focus:border-[#254A3A] focus:ring-2 focus:ring-[#254A3A]/20"
             >
               {tabs.map((tab) => (
                 <option key={tab.id} value={tab.id}>
@@ -435,20 +435,20 @@ function PricingTabs({
             </select>
           </div>
 
-          <div className="hidden sm:flex min-w-0">
+          <div className="hidden sm:flex min-w-0 items-center gap-3">
             {tabs.map((tab) => (
               <button
                 key={tab.id}
                 role="tab"
                 aria-selected={activeTab === tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`shrink-0 inline-flex items-center gap-2 px-3 sm:px-4 py-3 text-[12.5px] sm:text-[13px] font-semibold border-b-2 transition-colors ${
+                className={`shrink-0 inline-flex items-center gap-2.5 rounded-xl px-6 py-3 text-[14.5px] sm:text-[15.5px] font-bold border transition-all duration-200 cursor-pointer ${
                   activeTab === tab.id
-                    ? "text-[#254A3A] border-[#254A3A]"
-                    : "text-[#5e7168] border-transparent hover:text-[#254A3A]"
+                    ? "bg-[#254A3A] text-[#F2D58C] border-[#254A3A] shadow-[0_6px_16px_rgba(37,74,58,0.22)] -translate-y-0.5"
+                    : "bg-white text-[#254A3A] border-[#C9D6CE] hover:bg-[#E2EBE5] hover:border-[#254A3A]/40 shadow-sm"
                 }`}
               >
-                <span className="w-4 h-4 flex items-center justify-center">{tab.icon}</span>
+                <span className="w-5 h-5 flex items-center justify-center">{tab.icon}</span>
                 {isAr ? tab.labelAr : tab.labelEn}
               </button>
             ))}
@@ -604,126 +604,248 @@ function PricingTabs({
             })}
           </div>
         ) : (
-          <div className="p-2.5 sm:p-3.5 bg-[#F7F4EE]">
-            <div className="mb-3 rounded-xl border border-[#E4D9C5] bg-[#FBF7EF] px-3.5 py-3 sm:px-4">
-              <h4 className="text-[14px] sm:text-[16px] font-extrabold text-[#2F433B]">
-                {isAr ? "جدول تسعير العائلة (لكل فرد)" : "Family Pricing Table (Per Person)"}
-              </h4>
+          <div className="p-3 sm:p-5 bg-[#FAF8F3]">
+            {/* ── Header row ── */}
+            <div className="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex items-center gap-3.5">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#F5ECD5] text-[#1D4E34] border border-[#E6D7B3]">
+                  <IconUsers />
+                </div>
+                <div>
+                  <h3 className="text-[20px] sm:text-[24px] font-extrabold leading-tight text-[#1E352A]">
+                    {isAr ? "باقات العائلة الحصرية" : "Exclusive Family Packages"}
+                  </h3>
+                  <p className="mt-0.5 text-[12.5px] sm:text-[13.5px] text-[#5e7168]">
+                    {isAr
+                      ? "أسعار مخفضة خاصة للعائلات التي تضم أكثر من طالب من نفس الأسرة."
+                      : "Special discounted rates for families with multiple students from the same household."}
+                  </p>
+                </div>
+              </div>
+
+              <div className="inline-flex w-fit items-center gap-1.5 rounded-full border border-[#E3D3AE] bg-[#FBF6E6] px-4 py-2 text-[13px] font-semibold text-[#1D4E34] shadow-sm">
+                <IconTag size={15} />
+                <span>
+                  {isAr ? (
+                    <>وفر حتى <strong className="font-extrabold text-[#1D4E34]">20%</strong> لعائلتك</>
+                  ) : (
+                    <>Save up to <strong className="font-extrabold text-[#1D4E34]">20%</strong> for your family</>
+                  )}
+                </span>
+              </div>
             </div>
 
-            <div className="hidden md:block overflow-hidden rounded-xl border border-[#DED3BD] bg-white">
-              <table className="w-full border-collapse">
-                <thead>
-                  <tr className="bg-[#F4EFE4] text-[#2F433B]">
-                    <th className="px-4 py-3 text-start text-[12px] font-bold border-b border-[#E6DCCB]">
-                      {isAr ? "الساعات / الشهر" : "Hours / Month"}
-                    </th>
-                    <th className="px-4 py-3 text-start text-[12px] font-bold border-b border-[#E6DCCB]">
-                      {isAr ? "عضوان" : "2 Members"}
-                    </th>
-                    <th className="px-4 py-3 text-start text-[12px] font-bold border-b border-[#E6DCCB]">
-                      {isAr ? "خصم 20% (أول 3 أشهر)" : "20% OFF (First 3 Months)"}
-                    </th>
-                    <th className="px-4 py-3 text-start text-[12px] font-bold border-b border-[#E6DCCB]">
-                      {isAr ? "3 أعضاء" : "3 Members"}
-                    </th>
-                    <th className="px-4 py-3 text-start text-[12px] font-bold border-b border-[#E6DCCB]">
-                      {isAr ? "خصم 20% (أول 3 أشهر)" : "20% OFF (First 3 Months)"}
-                    </th>
-                    <th className="px-4 py-3 text-start text-[12px] font-bold border-b border-[#E6DCCB]">
-                      {isAr ? "+4 أعضاء" : "4+ Members"}
-                    </th>
-                    <th className="px-4 py-3 text-start text-[12px] font-bold border-b border-[#E6DCCB]">
-                      {isAr ? "خصم 20% (أول 3 أشهر)" : "20% OFF (First 3 Months)"}
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {FAM_ROWS.map((row, idx) => (
-                    <tr key={row.hours} className={idx % 2 === 0 ? "bg-white" : "bg-[#FBF8F1]"}>
-                      <td className="px-4 py-3 border-b border-[#EEE5D6]">
-                        <p className="text-[13px] font-semibold text-[#2F433B]">
-                          {row.hours} {isAr ? "ساعات / شهر" : "Hours / Month"}
-                        </p>
-                      </td>
-                      <td className="px-4 py-3 border-b border-[#EEE5D6]">
-                        <span className="text-[14px] text-[#60746B] font-bold tabular-nums">{row.m2.regular}</span>
-                      </td>
-                      <td className="px-4 py-3 border-b border-[#EEE5D6]">
-                        <span className="inline-flex items-center gap-1.5 text-[17px] font-black text-[#8B6508] tabular-nums">
-                          <IconTag size={16} /> {row.m2.discounted}
+            {/* ── Exclusive Family Savings Banner ── */}
+            <div className="mb-4 rounded-xl border border-[#D4A017]/50 bg-gradient-to-r from-[#1D4E34] via-[#255F40] to-[#1D4E34] px-4 py-3.5 sm:px-5 sm:py-4 text-center shadow-[0_6px_18px_rgba(29,78,52,0.16)]">
+              <p className="text-[15px] sm:text-[17px] font-extrabold text-[#F2D58C] tracking-wide">
+                {isAr ? "توفير حصري للعائلات" : "Exclusive Family Savings"}
+              </p>
+              <p className="mt-1 text-[12.5px] sm:text-[13.5px] font-medium text-[#EEF2EF]">
+                {isAr
+                  ? "استمتع بأسعار عائلية مخفضة بالفعل، بالإضافة إلى خصم إضافي 20% لأول 3 أشهر."
+                  : "Enjoy already-reduced family rates, plus an additional 20% OFF for the first 3 months."}
+              </p>
+            </div>
+
+            {/* ── Hours per student info pill ── */}
+            <div className="mb-5 flex justify-center">
+              <div className="inline-flex flex-wrap items-center justify-center gap-1.5 rounded-full border border-[#CBE0C4] bg-[#EFF6EC] px-4 py-2 text-[12.5px] sm:text-[13px] text-[#2F433B] shadow-sm">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className="text-[#1D4E34] shrink-0" aria-hidden>
+                  <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+                </svg>
+                {isAr ? (
+                  <>
+                    <span>الساعات</span>
+                    <span className="rounded bg-[#1D4E34] px-2 py-0.5 text-[11.5px] font-bold text-white">لكل طالب</span>
+                    <span className="text-[#4F6158]">(مثلاً في باقة 8 ساعات، يحصل كل طالب على 8 ساعات شهرياً).</span>
+                  </>
+                ) : (
+                  <>
+                    <span>Hours are</span>
+                    <span className="rounded bg-[#1D4E34] px-2 py-0.5 text-[11.5px] font-bold text-white">per student</span>
+                    <span className="text-[#4F6158]">(e.g., in the 8 Hours plan, each student receives 8 hours per month).</span>
+                  </>
+                )}
+              </div>
+            </div>
+
+            {/* ── Desktop Table ── */}
+            <div className="hidden md:block pt-4">
+              <div className="overflow-visible rounded-xl border border-[#DED3BD] bg-white shadow-sm">
+                <table className="w-full border-collapse">
+                  <thead>
+                    <tr className="bg-[#1D4E34] text-white">
+                      <th className="rounded-ss-xl px-4 py-3.5 text-start border-e border-white/15">
+                        <div className="flex items-center gap-2.5">
+                          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 opacity-90" aria-hidden>
+                            <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
+                          </svg>
+                          <div>
+                            <p className="text-[14px] font-extrabold leading-tight">
+                              {isAr ? "الساعات لكل طالب / شهر" : "Hours per Student / Month"}
+                            </p>
+                            <p className="text-[10.5px] font-normal text-white/75 mt-0.5">
+                              {isAr ? "(يحصل كل طالب على هذا العدد)" : "(Each student gets this number of hours)"}
+                            </p>
+                          </div>
+                        </div>
+                      </th>
+                      <th className="px-4 py-3.5 text-center border-e border-white/15">
+                        <div className="flex flex-col items-center">
+                          <div className="flex items-center gap-1.5 text-[15px] font-extrabold">
+                            <IconUsers />
+                            <span>{isAr ? "طالبان" : "2 Students"}</span>
+                          </div>
+                          <span className="text-[10.5px] font-normal text-white/75 mt-0.5">
+                            {isAr ? "(إجمالي السعر الشهري)" : "(Total Monthly Price)"}
+                          </span>
+                        </div>
+                      </th>
+                      <th className="relative px-4 py-3.5 text-center border-e border-white/15">
+                        <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-gradient-to-r from-[#C89B2E] to-[#DDA93A] px-3 py-0.5 text-[11px] font-extrabold text-white shadow-md">
+                          ★ {isAr ? "الأكثر شيوعاً" : "Most Popular"}
                         </span>
-                      </td>
-                      <td className="px-4 py-3 border-b border-[#EEE5D6]">
-                        <span className="text-[14px] text-[#60746B] font-bold tabular-nums">{row.m3.regular}</span>
-                      </td>
-                      <td className="px-4 py-3 border-b border-[#EEE5D6]">
-                        <span className="inline-flex items-center gap-1.5 text-[17px] font-black text-[#8B6508] tabular-nums">
-                          <IconTag size={16} /> {row.m3.discounted}
-                        </span>
-                      </td>
-                      <td className="px-4 py-3 border-b border-[#EEE5D6]">
-                        <span className="text-[14px] text-[#60746B] font-bold tabular-nums">{row.m4.regular}</span>
-                      </td>
-                      <td className="px-4 py-3 border-b border-[#EEE5D6]">
-                        <span className="inline-flex items-center gap-1.5 text-[17px] font-black text-[#8B6508] tabular-nums">
-                          <IconTag size={16} /> {row.m4.discounted}
-                        </span>
-                      </td>
+                        <div className="flex flex-col items-center">
+                          <div className="flex items-center gap-1.5 text-[15px] font-extrabold">
+                            <IconUsers />
+                            <span>{isAr ? "3 طلاب" : "3 Students"}</span>
+                          </div>
+                          <span className="text-[10.5px] font-normal text-white/75 mt-0.5">
+                            {isAr ? "(إجمالي السعر الشهري)" : "(Total Monthly Price)"}
+                          </span>
+                        </div>
+                      </th>
+                      <th className="rounded-se-xl px-4 py-3.5 text-center">
+                        <div className="flex flex-col items-center">
+                          <div className="flex items-center gap-1.5 text-[15px] font-extrabold">
+                            <IconUsers />
+                            <span>{isAr ? "+4 طلاب" : "4+ Students"}</span>
+                          </div>
+                          <span className="text-[10.5px] font-normal text-white/75 mt-0.5">
+                            {isAr ? "(إجمالي السعر الشهري)" : "(Total Monthly Price)"}
+                          </span>
+                        </div>
+                      </th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    {FAM_ROWS.map((row, idx) => (
+                      <tr key={row.hours} className={idx % 2 === 0 ? "bg-white" : "bg-[#FAF8F3]"}>
+                        <td className="px-4 py-3 border-b border-e border-[#EAE2D3]">
+                          <div className="flex items-center gap-2.5">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className="text-[#1D4E34] shrink-0" aria-hidden>
+                              <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+                            </svg>
+                            <div>
+                              <p className="text-[14.5px] font-extrabold text-[#1E352A] leading-tight">
+                                {row.hours} {isAr ? "ساعات" : "Hours"}
+                              </p>
+                              <p className="text-[11px] text-[#60746B]">
+                                {isAr ? "لكل طالب / شهر" : "per student / month"}
+                              </p>
+                            </div>
+                          </div>
+                        </td>
+                        {[row.m2, row.m3, row.m4].map((cell, ci) => (
+                          <td
+                            key={ci}
+                            className={`px-3 py-3 border-b border-[#EAE2D3] ${ci < 2 ? "border-e" : ""}`}
+                          >
+                            <div className="flex items-center justify-center gap-2.5 flex-wrap">
+                              <span className="text-[13px] text-[#6C7A72] line-through tabular-nums">
+                                {cell.regular}
+                              </span>
+                              <span className="inline-flex items-center gap-1 text-[16px] font-black text-[#1E2E26] tabular-nums">
+                                <span aria-hidden>🔥</span>
+                                {cell.discounted}
+                              </span>
+                              <span className="rounded-full bg-[#FEF0C7] px-2.5 py-0.5 text-[10.5px] font-extrabold text-[#8B5A00]">
+                                {isAr ? "خصم 20%" : "20% OFF"}
+                              </span>
+                            </div>
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
 
-            <div className="grid grid-cols-1 gap-2.5 sm:gap-3 md:hidden">
+            {/* ── Mobile Cards ── */}
+            <div className="grid grid-cols-1 gap-3 md:hidden">
               {FAM_ROWS.map((row) => (
                 <article
                   key={row.hours}
-                  className="rounded-xl border border-[#DED3BD] bg-white p-3 sm:p-4 shadow-[0_4px_14px_rgba(26,26,20,0.04)]"
+                  className="rounded-xl border border-[#DED3BD] bg-white p-3.5 shadow-sm"
                 >
-                  <div className="mb-3 flex items-center justify-between">
-                    <h4 className="text-[13px] sm:text-[14px] font-bold text-[#2F433B]">
-                      {row.hours} {isAr ? "ساعات / شهر" : "Hours / Month"}
-                    </h4>
-                    <span className="rounded-full border border-[#D4A017]/35 bg-[#FFF6DE] px-2 py-0.5 text-[10px] font-semibold text-[#8B6508]">
-                      {isAr ? "خطة عائلية" : "Family Plan"}
+                  <div className="mb-3 flex items-center justify-between border-b border-[#EFE8DA] pb-2.5">
+                    <div className="flex items-center gap-2">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className="text-[#1D4E34] shrink-0" aria-hidden>
+                        <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+                      </svg>
+                      <div>
+                        <h4 className="text-[14px] font-extrabold text-[#1E352A] leading-tight">
+                          {row.hours} {isAr ? "ساعات" : "Hours"}
+                        </h4>
+                        <p className="text-[10.5px] text-[#60746B]">
+                          {isAr ? "لكل طالب / شهر" : "per student / month"}
+                        </p>
+                      </div>
+                    </div>
+                    <span className="rounded-full bg-[#FEF0C7] px-2.5 py-0.5 text-[10.5px] font-extrabold text-[#8B5A00]">
+                      {isAr ? "خصم 20%" : "20% OFF"}
                     </span>
                   </div>
 
                   <div className="space-y-2">
-                    <div className="rounded-lg border border-[#E8DFC9] bg-[#FAF7F1] px-3 py-2.5 shadow-sm">
-                      <p className="text-[12px] font-bold text-[#2F433B] mb-1.5">{isAr ? "عضوان" : "2 Members"}</p>
-                      <div className="flex items-baseline justify-between">
-                        <span className="text-[14px] text-[#60746B] font-bold tabular-nums">{row.m2.regular}</span>
-                        <span className="inline-flex items-center gap-1 text-[18px] font-black text-[#8B6508] tabular-nums">
-                          <IconTag size={16} /> {row.m2.discounted}
-                        </span>
+                    {[
+                      { label: isAr ? "طالبان" : "2 Students", cell: row.m2, popular: false },
+                      { label: isAr ? "3 طلاب" : "3 Students", cell: row.m3, popular: true },
+                      { label: isAr ? "+4 طلاب" : "4+ Students", cell: row.m4, popular: false },
+                    ].map(({ label, cell, popular }) => (
+                      <div
+                        key={label}
+                        className={`flex items-center justify-between rounded-lg border px-3 py-2.5 ${
+                          popular
+                            ? "border-[#D4A017]/60 bg-[#FFFBF0]"
+                            : "border-[#E8DFC9] bg-[#FAF8F3]"
+                        }`}
+                      >
+                        <div className="flex items-center gap-1.5">
+                          <span className="text-[12.5px] font-bold text-[#1E352A]">{label}</span>
+                          {popular && (
+                            <span className="rounded-full bg-[#C89B2E] px-1.5 py-0.5 text-[9px] font-extrabold text-white">
+                              ★ {isAr ? "الأكثر شيوعاً" : "Popular"}
+                            </span>
+                          )}
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <span className="text-[12.5px] text-[#6C7A72] line-through tabular-nums">{cell.regular}</span>
+                          <span className="inline-flex items-center gap-0.5 text-[15px] font-black text-[#1E2E26] tabular-nums">
+                            <span aria-hidden>🔥</span>
+                            {cell.discounted}
+                          </span>
+                        </div>
                       </div>
-                    </div>
-
-                    <div className="rounded-lg border border-[#E8DFC9] bg-[#FAF7F1] px-3 py-2.5 shadow-sm">
-                      <p className="text-[12px] font-bold text-[#2F433B] mb-1.5">{isAr ? "3 أعضاء" : "3 Members"}</p>
-                      <div className="flex items-baseline justify-between">
-                        <span className="text-[14px] text-[#60746B] font-bold tabular-nums">{row.m3.regular}</span>
-                        <span className="inline-flex items-center gap-1 text-[18px] font-black text-[#8B6508] tabular-nums">
-                          <IconTag size={16} /> {row.m3.discounted}
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="rounded-lg border border-[#E8DFC9] bg-[#FAF7F1] px-3 py-2.5 shadow-sm">
-                      <p className="text-[12px] font-bold text-[#2F433B] mb-1.5">{isAr ? "+4 أعضاء" : "4+ Members"}</p>
-                      <div className="flex items-baseline justify-between">
-                        <span className="text-[14px] text-[#60746B] font-bold tabular-nums">{row.m4.regular}</span>
-                        <span className="inline-flex items-center gap-1 text-[18px] font-black text-[#8B6508] tabular-nums">
-                          <IconTag size={16} /> {row.m4.discounted}
-                        </span>
-                      </div>
-                    </div>
+                    ))}
                   </div>
                 </article>
               ))}
+            </div>
+
+            {/* ── Bottom Note ── */}
+            <div className="mt-3.5 space-y-2">
+              <p className="rounded-xl border border-[#E4D9C5] bg-[#FBF7EF] px-4 py-2.5 text-center text-[12px] sm:text-[12.5px] leading-relaxed text-[#5e7168]">
+                {isAr
+                  ? "تتضمن باقات العائلة بالفعل أسعاراً مخفضة للساعة. يتم تطبيق خصم ترحيبي إضافي بنسبة 20% على سعر الباقة العائلية لأول 3 أشهر."
+                  : "Family packages already include specially reduced hourly rates. An additional 20% introductory discount is applied to the family package price for the first 3 months."}
+              </p>
+              <p className="text-center sm:text-start text-[12px] italic text-[#5e7168]">
+                {isAr
+                  ? "الأسعار هي إجمالي السعر الشهري للعائلة (وليس للفرد). يُطبق خصم 20% لأول 3 أشهر."
+                  : "Prices are total monthly prices for the family (not per person). 20% discount applies for the first 3 months."}
+              </p>
             </div>
           </div>
         )}
@@ -1220,9 +1342,25 @@ export default function PricingPageContent() {
                 <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#B49B44] mb-2">
                   {isAr ? "معلومات هامة" : "Important Info"}
                 </p>
-                <h1 className="font-serif text-3xl md:text-4xl lg:text-[2.6rem] font-bold mb-4 leading-tight" style={{ color: brandGreen }}>
-                  {isAr ? "استثمر في رحلتك" : "Invest in Your Journey"}
-                </h1>
+                <div className="mb-4 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+                  <h1 className="font-serif text-3xl md:text-4xl lg:text-[2.6rem] font-bold leading-tight" style={{ color: brandGreen }}>
+                    {isAr ? "استثمر في رحلتك" : "Invest in Your Journey"}
+                  </h1>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      document.getElementById("pricing-packages")?.scrollIntoView({ behavior: "smooth" });
+                    }}
+                    className="group inline-flex items-center gap-2 rounded-full border border-[#B49B44]/50 bg-white/95 px-4 py-2 text-[13px] font-bold text-[#254A3A] shadow-[0_6px_18px_rgba(37,74,58,0.10)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#254A3A] hover:text-[#F2D58C] hover:border-[#254A3A] cursor-pointer whitespace-nowrap"
+                  >
+                    <span>{isAr ? "شوف الباقات" : "View Packages"}</span>
+                    <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#254A3A]/10 text-[#254A3A] transition-colors group-hover:bg-[#F2D58C]/20 group-hover:text-[#F2D58C] animate-bounce">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                        <path d="M12 5v14M19 12l-7 7-7-7" />
+                      </svg>
+                    </span>
+                  </button>
+                </div>
                 <p className="text-[#4a5c54] text-sm md:text-base leading-relaxed max-w-lg mx-auto lg:mx-0">
                   {isAr 
                     ? "اختر الباقة التي تناسبك واستمتع بمرونة الدفع، وضمان استرداد الأموال، ومزايا حصرية لطلابنا." 
@@ -1372,8 +1510,9 @@ export default function PricingPageContent() {
           SECTION 2 — Tabbed Pricing
       ══════════════════════════════════════════════ */}
       <section
+        id="pricing-packages"
         ref={packagesReveal.ref}
-        className="relative bg-[#F5F0E8] py-16 md:py-24 px-4 sm:px-6 -mt-1"
+        className="relative bg-[#F5F0E8] py-16 md:py-24 px-4 sm:px-6 -mt-1 scroll-mt-16"
       >
         <div className="max-w-7xl mx-auto">
 

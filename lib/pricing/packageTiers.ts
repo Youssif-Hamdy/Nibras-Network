@@ -138,7 +138,7 @@ export const GROUP_PKGS: TierPackage[] = [
   },
 ];
 
-/** Family pooled hours — per person (same grid as pricing page). */
+/** Family packages — hours per student / month, total monthly price. */
 export type FamPriceCell = { regular: string; discounted: string };
 
 export type FamRow = {
@@ -149,11 +149,9 @@ export type FamRow = {
 };
 
 export const FAM_ROWS: FamRow[] = [
-  { hours: 8,  m2: { regular: "$60.00", discounted: "$48.00" }, m3: { regular: "$56.00", discounted: "$44.80" }, m4: { regular: "$52.00", discounted: "$41.60" } },
-  { hours: 10, m2: { regular: "$75.00", discounted: "$60.00" }, m3: { regular: "$70.00", discounted: "$56.00" }, m4: { regular: "$65.00", discounted: "$52.00" } },
-  { hours: 12, m2: { regular: "$90.00", discounted: "$72.00" }, m3: { regular: "$84.00", discounted: "$67.20" }, m4: { regular: "$78.00", discounted: "$62.40" } },
-  { hours: 14, m2: { regular: "$105.00", discounted: "$84.00" }, m3: { regular: "$98.00", discounted: "$78.40" }, m4: { regular: "$91.00", discounted: "$72.80" } },
-  { hours: 16, m2: { regular: "$120.00", discounted: "$96.00" }, m3: { regular: "$112.00", discounted: "$89.60" }, m4: { regular: "$104.00", discounted: "$83.20" } },
-  { hours: 18, m2: { regular: "$135.00", discounted: "$108.00" }, m3: { regular: "$126.00", discounted: "$100.80" }, m4: { regular: "$117.00", discounted: "$93.60" } },
-  { hours: 20, m2: { regular: "$150.00", discounted: "$120.00" }, m3: { regular: "$140.00", discounted: "$112.00" }, m4: { regular: "$130.00", discounted: "$104.00" } },
+  { hours: 4,  m2: { regular: "$60.00",  discounted: "$48.00"  }, m3: { regular: "$84.00",  discounted: "$67.20"  }, m4: { regular: "$104.00", discounted: "$83.20"  } },
+  { hours: 6,  m2: { regular: "$90.00",  discounted: "$72.00"  }, m3: { regular: "$126.00", discounted: "$100.80" }, m4: { regular: "$156.00", discounted: "$124.80" } },
+  { hours: 8,  m2: { regular: "$120.00", discounted: "$96.00"  }, m3: { regular: "$168.00", discounted: "$134.40" }, m4: { regular: "$208.00", discounted: "$166.40" } },
+  { hours: 10, m2: { regular: "$150.00", discounted: "$120.00" }, m3: { regular: "$210.00", discounted: "$168.00" }, m4: { regular: "$260.00", discounted: "$208.00" } },
+  { hours: 12, m2: { regular: "$180.00", discounted: "$144.00" }, m3: { regular: "$252.00", discounted: "$201.60" }, m4: { regular: "$312.00", discounted: "$249.60" } },
 ];
